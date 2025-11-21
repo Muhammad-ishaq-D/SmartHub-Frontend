@@ -1,11 +1,37 @@
+import React, { useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Header from "./components/Header";
+import Sidebar from "./components/Sidebar";
 
-import React from 'react';
-import './App.css'
 function App() {
+
+  const [activeMenu, setActiveMenu] = useState("dashboard");  
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-r from-blue-500 to-purple-600 text-white">
-      <h1 className="text-4xl font-bold">✅ Tailwind CSS is Working!</h1>
-    </div>
+    <BrowserRouter>
+      <div className="flex h-screen">
+
+        <Sidebar activeMenu={activeMenu} setActiveMenu={setActiveMenu} />
+        <div className="flex flex-col flex-1">
+
+          
+          <Header />
+
+        
+          <div className="p-6">
+            <Routes>
+              <Route path="/" element={<h1 className="text-xl font-bold">Dashboard Page</h1>} />
+              <Route path="/tasks" element={<h1 className="text-xl font-bold">Tasks Page</h1>} />
+              <Route path="/calendar" element={<h1 className="text-xl font-bold">Calendar Page</h1>} />
+              <Route path="/analytics" element={<h1 className="text-xl font-bold">Analytics Page</h1>} />
+              <Route path="/team" element={<h1 className="text-xl font-bold">Team Page</h1>} />
+            </Routes>
+          </div>
+
+        </div>
+
+      </div>
+    </BrowserRouter>
   );
 }
 
