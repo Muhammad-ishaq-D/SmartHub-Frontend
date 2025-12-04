@@ -16,7 +16,7 @@ const Sidebar = ({ activeMenu, setActiveMenu }) => {
   const menuItems = [
     { id: 'dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { id: 'tasks', icon: CheckSquare, label: 'Tasks', badge: '2' },
-    { id: 'calendar', icon: Calendar, label: 'Calendar' },
+    { id: 'calendar', icon: Calendar, label: 'Calender' },
     { id: 'analytics', icon: BarChart3, label: 'Analytics' },
     { id: 'team', icon: Users, label: 'Team' },
   ];
